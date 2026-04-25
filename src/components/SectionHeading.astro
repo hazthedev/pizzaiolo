@@ -7,6 +7,7 @@ export interface Props {
   subtitle?: string;
   align?: 'left' | 'center';
   class?: string;
+  tag?: 'h1' | 'h2';
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   subtitle,
   align = 'center',
   class: className = '',
+  tag: Tag = 'h2',
 } = Astro.props;
 
 const alignClass = align === 'center' ? 'text-center' : 'text-left';
@@ -22,9 +24,9 @@ const alignClass = align === 'center' ? 'text-center' : 'text-left';
 
 <div class={`${alignClass} ${className}`}>
   {eyebrow && <Eyebrow text={eyebrow} class="mb-4" />}
-  <h2 class="font-display text-4xl uppercase tracking-tight text-flour-cream sm:text-5xl lg:text-6xl">
+  <Tag class="font-display text-4xl uppercase tracking-tight text-flour-cream sm:text-5xl lg:text-6xl">
     {title}
-  </h2>
+  </Tag>
   {subtitle && (
     <p class="mx-auto mt-4 max-w-2xl font-body text-base leading-relaxed text-stone-grey sm:text-lg">
       {subtitle}
