@@ -1,0 +1,50 @@
+<script>
+  // Global scroll reveal using IntersectionObserver
+  // Respects prefers-reduced-motion
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            const delay = parseFloat(el.dataset.delay || '0') * 1000;
+            setTimeout(() => {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0)';
+            }, delay);
+            observer.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '-50px' }
+    );
+
+    const initScrollReveal = () => {
+      document.querySelectorAll('[data-scroll-reveal]').forEach((el) => {
+        const htmlEl = el as HTMLElement;
+        // Skip if already initialized
+        if (htmlEl.dataset.scrollRevealInit) return;
+        htmlEl.dataset.scrollRevealInit = 'true';
+        htmlEl.style.opacity = '0';
+        htmlEl.style.transform = 'translateY(24px)';
+        htmlEl.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+        observer.observe(el);
+      });
+    };
+
+    // Run on initial load
+    initScrollReveal();
+
+    // Re-run after Astro view transitions
+    document.addEventListener('astro:page-load', initScrollReveal);
+  } else {
+    // Reduced motion: make all elements visible immediately
+    document.querySelectorAll('[data-scroll-reveal]').forEach((el) => {
+      const htmlEl = el as HTMLElement;
+      htmlEl.style.opacity = '1';
+      htmlEl.style.transform = 'none';
+    });
+  }
+</script>

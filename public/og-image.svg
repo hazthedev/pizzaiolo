@@ -1,0 +1,7 @@
+<!-- Placeholder OG image -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#161210"/>
+  <circle cx="600" cy="315" r="200" fill="none" stroke="#E55B1E" stroke-width="20" opacity="0.3"/>
+  <text x="600" y="280" font-family="Anton, sans-serif" font-size="80" fill="#EFE6D2" text-anchor="middle">PIZZAIOLO</text>
+  <text x="600" y="360" font-family="Inter, sans-serif" font-size="28" fill="#594E47" text-anchor="middle">Wood-Fired Sourdough Pizza · Wangsa Maju</text>
+</svg>

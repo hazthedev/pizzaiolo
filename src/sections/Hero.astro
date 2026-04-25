@@ -1,0 +1,41 @@
+---
+import Button from '../components/Button.astro';
+---
+
+<section class="relative flex min-h-dvh items-center justify-center overflow-hidden bg-charred-black">
+  <!-- Ember glow background -->
+  <div class="pointer-events-none absolute inset-0 animate-flame-flicker">
+    <div
+      class="absolute left-1/2 top-1/2 h-[80vh] w-[80vh] -translate-x-1/2 -translate-y-1/2 rounded-full"
+      style="background: radial-gradient(circle, rgba(229,91,30,0.15) 0%, rgba(22,18,16,0) 70%);"
+    ></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 py-32 text-center sm:px-6 lg:px-8">
+    <!-- Eyebrow -->
+    <p class="font-mono text-xs font-medium uppercase tracking-[0.25em] text-ember-orange sm:text-sm">
+      Wangsa Maju · Wood-Fired · Open Late
+    </p>
+
+    <!-- Headline -->
+    <h1 class="mt-6 font-display text-5xl uppercase leading-[0.95] tracking-tight text-flour-cream sm:text-7xl lg:text-8xl">
+      Slow dough.<br />Real fire.
+    </h1>
+
+    <!-- Subhead -->
+    <p class="mx-auto mt-6 max-w-xl font-body text-base leading-relaxed text-stone-grey sm:text-lg">
+      Hand-stretched sourdough, blistered in a wood-fired oven. Late-night pizza, made the way it should be.
+    </p>
+
+    <!-- CTAs -->
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <Button href="/menu" variant="primary" size="lg">See The Menu</Button>
+      <Button href="/story#visit" variant="outline" size="lg">Find Us</Button>
+    </div>
+  </div>
+
+  <!-- Decorative corner text -->
+  <div class="absolute bottom-8 right-8 hidden font-mono text-xs uppercase tracking-widest text-stone-grey/60 sm:block">
+    Oven at 480°C
+  </div>
+</section>

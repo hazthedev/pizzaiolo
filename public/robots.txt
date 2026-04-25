@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pizzaiolo.wangsa-maju.com/sitemap-index.xml

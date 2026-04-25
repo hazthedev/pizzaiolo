@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-charred-black: #161210;
+  --color-smoke-brown: #241B16;
+  --color-warm-paper: #F2EBDA;
+  --color-flour-cream: #EFE6D2;
+  --color-ember-orange: #E55B1E;
+  --color-tomato-red: #A8261A;
+  --color-olive-green: #5C6B3E;
+  --color-stone-grey: #594E47;
+
+  /* Font Families */
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-accent: 'Caveat', cursive;
+  --font-italic: 'Playfair Display', serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-charred-black);
+  color: var(--color-flour-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ember glow flicker animation */
+@keyframes flame-flicker {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.animate-flame-flicker {
+  animation: flame-flicker 4s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+
+/* Slide up entrance */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame-flicker,
+  .animate-marquee,
+  .animate-slide-up {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Focus states */
+:focus-visible {
+  outline: 2px solid var(--color-ember-orange);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-ember-orange);
+  color: var(--color-charred-black);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-charred-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone-grey);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ember-orange);
+}

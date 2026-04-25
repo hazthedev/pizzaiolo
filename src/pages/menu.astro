@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MenuGrid from '../components/MenuGrid';
+---
+
+<BaseLayout
+  title="The Menu | Pizzaiolo Wangsa Maju"
+  description="Sourdough crust, real ingredients, no shortcuts. Browse our wood-fired pizzas, antipasti, and drinks."
+>
+  <Navbar />
+  <main>
+    <!-- Menu Hero -->
+    <section class="relative flex min-h-[50vh] items-center justify-center bg-charred-black pt-20">
+      <div class="pointer-events-none absolute inset-0 animate-flame-flicker">
+        <div
+          class="absolute left-1/2 top-1/2 h-[60vh] w-[60vh] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style="background: radial-gradient(circle, rgba(229,91,30,0.1) 0%, rgba(22,18,16,0) 70%);"
+        ></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="The Menu"
+          title="Sourdough crust, real ingredients, no shortcuts."
+          align="center"
+        />
+      </div>
+    </section>
+
+    <!-- Menu Grid (React island) -->
+    <MenuGrid client:load />
+
+    <!-- Order CTA -->
+    <section class="bg-smoke-brown py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="font-display text-4xl uppercase tracking-tight text-flour-cream sm:text-5xl">
+          Hungry?
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl font-body text-base text-stone-grey">
+          Pre-orders, reservations, or just to ask what's good tonight.
+        </p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Button
+            href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || ''}`}
+            variant="primary"
+            size="lg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp Us
+          </Button>
+          <Button
+            href="https://www.foodpanda.my"
+            variant="outline"
+            size="lg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Order on FoodPanda
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</BaseLayout>

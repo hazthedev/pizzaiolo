@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Button from '../components/Button.astro';
+import ContactForm from '../components/ContactForm';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title="Our Story & Visit | Pizzaiolo Wangsa Maju"
+  description="It starts with the dough. Discover the craft behind our wood-fired sourdough pizza in Wangsa Maju."
+>
+  <Navbar />
+  <main>
+    <!-- Story Hero -->
+    <section class="relative flex min-h-[60vh] items-center justify-center bg-charred-black pt-20">
+      <div class="pointer-events-none absolute inset-0 animate-flame-flicker">
+        <div
+          class="absolute left-1/2 top-1/2 h-[60vh] w-[60vh] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style="background: radial-gradient(circle, rgba(229,91,30,0.1) 0%, rgba(22,18,16,0) 70%);"
+        ></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
+        <h1 class="font-display text-4xl uppercase leading-[0.95] tracking-tight text-flour-cream sm:text-6xl lg:text-7xl">
+          It starts with the dough.
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl font-body text-base leading-relaxed text-stone-grey sm:text-lg">
+          A pizzaiolo is the person who makes the pizza — by hand, with patience, in fire. We named ourselves after the craft because that's what this place is built on.
+        </p>
+      </div>
+    </section>
+
+    <!-- The Dough -->
+    <section class="bg-smoke-brown py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-ember-orange">The Dough</span>
+            <h2 class="mt-4 font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-4xl">
+              72 hours of patience
+            </h2>
+            <p class="mt-6 font-body text-base leading-relaxed text-stone-grey">
+              We mix flour, water, salt, and starter. Then we wait. The dough ferments in the cold for three full days, developing flavour and structure that no shortcut can replicate. When it's ready, it's light, elastic, and alive.
+            </p>
+          </div>
+          <div class="aspect-[4/3] overflow-hidden bg-charred-black">
+            <img
+              src="/images/process/dough-resting.jpg"
+              alt="Sourdough dough resting"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Fire -->
+    <section class="bg-charred-black py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div class="order-2 lg:order-1 aspect-[4/3] overflow-hidden bg-smoke-brown">
+            <img
+              src="/images/oven/oven-flame.jpg"
+              alt="Wood-fired oven flame"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="order-1 lg:order-2">
+            <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-ember-orange">The Fire</span>
+            <h2 class="mt-4 font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-4xl">
+              480°C of intensity
+            </h2>
+            <p class="mt-6 font-body text-base leading-relaxed text-stone-grey">
+              Wood beats gas. Every time. Our brick oven burns hardwood, hitting 480°C at the dome. Pizzas cook in 90 seconds flat. The crust blisters, chars, and puffs — the signature of real fire. Gas ovens heat dough. Wood fire transforms it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Pizzaiolo -->
+    <section class="bg-smoke-brown py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-ember-orange">The Pizzaiolo</span>
+            <h2 class="mt-4 font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-4xl">
+              Hands, not machines
+            </h2>
+            <p class="mt-6 font-body text-base leading-relaxed text-stone-grey">
+              Every base is hand-stretched. No rolling pins, no presses. The pizzaiolo feels the dough, works the air into the cornicione, and slides it onto the peel with the confidence of someone who has done it ten thousand times. This is not fast food. This is craft.
+            </p>
+          </div>
+          <div class="aspect-[4/3] overflow-hidden bg-charred-black">
+            <img
+              src="/images/process/stretching.jpg"
+              alt="Pizzaiolo hand-stretching dough"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Space -->
+    <section class="bg-charred-black py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-ember-orange">The Space</span>
+          <h2 class="mt-4 font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-4xl">
+            Built around the oven
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl font-body text-base text-stone-grey">
+            Open when others are closing.
+          </p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-3">
+          <div class="aspect-[3/4] overflow-hidden bg-smoke-brown">
+            <img
+              src="/images/interior/interior-1.jpg"
+              alt="Pizzaiolo interior"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="aspect-[3/4] overflow-hidden bg-smoke-brown">
+            <img
+              src="/images/interior/interior-2.jpg"
+              alt="Late night atmosphere"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="aspect-[3/4] overflow-hidden bg-smoke-brown">
+            <img
+              src="/images/interior/interior-3.jpg"
+              alt="Wood-fired oven centerpiece"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Us -->
+    <section id="visit" class="bg-smoke-brown py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-2">
+          <!-- Map -->
+          <div class="aspect-video overflow-hidden bg-charred-black lg:aspect-auto lg:min-h-[500px]">
+            <iframe
+              src={site.googleMaps}
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Pizzaiolo location map"
+              class="h-full w-full"
+            ></iframe>
+          </div>
+
+          <!-- Details -->
+          <div class="flex flex-col justify-center">
+            <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-ember-orange">Visit Us</span>
+            <h2 class="mt-4 font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-4xl">
+              Come hungry
+            </h2>
+
+            <div class="mt-8 space-y-6">
+              <div>
+                <h3 class="font-display text-sm uppercase tracking-wide text-flour-cream">Address</h3>
+                <p class="mt-1 font-body text-base text-stone-grey">
+                  {site.address.street}<br />
+                  {site.address.locality}, {site.address.region} {site.address.postalCode}
+                </p>
+              </div>
+
+              <div>
+                <h3 class="font-display text-sm uppercase tracking-wide text-flour-cream">Hours</h3>
+                <ul class="mt-2 space-y-1 font-mono text-sm">
+                  {Object.entries(site.hours).map(([day, hours]) => (
+                    <li class="flex justify-between">
+                      <span class="capitalize text-stone-grey">{day}</span>
+                      <span class="text-flour-cream">{hours}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="font-display text-sm uppercase tracking-wide text-flour-cream">Contact</h3>
+                <p class="mt-1 font-body text-base">
+                  <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="text-stone-grey transition-colors hover:text-ember-orange">
+                    {site.phone}
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <Button href={site.googleMapsLink} variant="primary" target="_blank" rel="noopener noreferrer">
+                Get Directions
+              </Button>
+              <Button
+                href={`https://wa.me/${site.whatsapp}`}
+                variant="outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="bg-charred-black py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-ember-orange">Get in Touch</span>
+          <h2 class="mt-4 font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-4xl">
+            WhatsApp us — or write here
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl font-body text-base text-stone-grey">
+            Pre-orders, reservations, or just to ask what's good tonight.
+          </p>
+        </div>
+        <div class="mt-12">
+          <ContactForm client:load />
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Block -->
+    <section class="bg-smoke-brown py-16">
+      <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl uppercase tracking-tight text-flour-cream">
+          Follow the fire
+        </h2>
+        <div class="mt-6 flex justify-center gap-6">
+          <a
+            href={site.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-body text-sm text-stone-grey transition-colors hover:text-ember-orange"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            @pizzaiolokl
+          </a>
+          <a
+            href={site.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-body text-sm text-stone-grey transition-colors hover:text-ember-orange"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Pizzaiolo KL
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</BaseLayout>

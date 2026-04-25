@@ -1,0 +1,95 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-stone-grey/20 bg-charred-black py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Brand -->
+      <div>
+        <a href="/" class="font-display text-3xl uppercase tracking-tight text-flour-cream transition-colors hover:text-ember-orange">
+          Pizzaiolo
+        </a>
+        <p class="mt-4 font-body text-sm leading-relaxed text-stone-grey">
+          Wood-fired sourdough pizzeria in Wangsa Maju. Slow dough. Real fire. Serious pizza.
+        </p>
+        <p class="mt-6 font-accent text-xl text-ember-orange">
+          Wood-fired in Wangsa Maju.
+        </p>
+      </div>
+
+      <!-- Hours & Contact -->
+      <div>
+        <h3 class="font-display text-lg uppercase tracking-wide text-flour-cream">Hours</h3>
+        <ul class="mt-4 space-y-2 font-mono text-sm text-stone-grey">
+          <li class="flex justify-between">
+            <span>Mon – Sun</span>
+            <span class="text-flour-cream">12:00 PM – 4:00 AM</span>
+          </li>
+        </ul>
+        <h3 class="mt-8 font-display text-lg uppercase tracking-wide text-flour-cream">Contact</h3>
+        <ul class="mt-4 space-y-2 font-body text-sm text-stone-grey">
+          <li>55 Jalan Wangsa Delima 5</li>
+          <li>Wangsa Maju, Kuala Lumpur</li>
+          <li>
+            <a href="tel:+60123456789" class="text-flour-cream transition-colors hover:text-ember-orange">
+              +60 12-345 6789
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h3 class="font-display text-lg uppercase tracking-wide text-flour-cream">Quick Links</h3>
+        <ul class="mt-4 space-y-2 font-body text-sm">
+          <li>
+            <a href="/menu" class="text-stone-grey transition-colors hover:text-ember-orange">The Menu</a>
+          </li>
+          <li>
+            <a href="/story" class="text-stone-grey transition-colors hover:text-ember-orange">Our Story</a>
+          </li>
+          <li>
+            <a href="/story#visit" class="text-stone-grey transition-colors hover:text-ember-orange">Find Us</a>
+          </li>
+          <li>
+            <a
+              href="https://www.foodpanda.my"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-stone-grey transition-colors hover:text-ember-orange"
+            >
+              Order on FoodPanda
+            </a>
+          </li>
+        </ul>
+        <div class="mt-8 flex gap-4">
+          <a
+            href="https://instagram.com/pizzaiolokl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-stone-grey transition-colors hover:text-ember-orange"
+            aria-label="Instagram"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a
+            href="https://facebook.com/pizzaiolokl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-stone-grey transition-colors hover:text-ember-orange"
+            aria-label="Facebook"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-stone-grey/20 pt-8 text-center">
+      <p class="font-mono text-xs text-stone-grey">
+        © {currentYear} Pizzaiolo Wangsa Maju. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

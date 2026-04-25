@@ -1,0 +1,88 @@
+---
+import GlobalScripts from '../components/GlobalScripts.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'Pizzaiolo Wangsa Maju | Wood-Fired Sourdough Pizza, Open Late',
+  description = 'Hand-stretched sourdough pizza, wood-fired in a brick oven. Late-night pizzeria in Wangsa Maju, Kuala Lumpur. Rated 4.9/5 by 690+ pizza lovers. Open till 4am.',
+  image = '/og-image.jpg',
+  canonical = Astro.url.pathname,
+} = Astro.props;
+
+const siteUrl = 'https://pizzaiolo.wangsa-maju.com';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${siteUrl}${canonical}`} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${siteUrl}${canonical}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${siteUrl}${image}`} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={`${siteUrl}${canonical}`} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={`${siteUrl}${image}`} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Pizzaiolo Wangsa Maju",
+        "image": "${siteUrl}/og-image.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "55 Jalan Wangsa Delima 5",
+          "addressLocality": "Wangsa Maju",
+          "addressRegion": "Kuala Lumpur",
+          "addressCountry": "MY"
+        },
+        "servesCuisine": ["Pizza", "Italian", "Sourdough"],
+        "priceRange": "$$",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "690"
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-dvh bg-charred-black text-flour-cream antialiased">
+    <slot />
+    <GlobalScripts />
+  </body>
+</html>

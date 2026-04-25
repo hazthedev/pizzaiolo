@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout title="Page Not Found | Pizzaiolo Wangsa Maju">
+  <div class="flex min-h-dvh flex-col items-center justify-center bg-charred-black px-4 text-center">
+    <span class="font-display text-[120px] leading-none text-ember-orange/20 sm:text-[180px]">404</span>
+    <h1 class="mt-4 font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-5xl">
+      Lost in the fire
+    </h1>
+    <p class="mx-auto mt-4 max-w-md font-body text-base text-stone-grey">
+      This page doesn't exist. The oven's still hot though — head back home.
+    </p>
+    <div class="mt-10">
+      <Button href="/" variant="primary" size="lg">Back to Home</Button>
+    </div>
+  </div>
+</BaseLayout>
