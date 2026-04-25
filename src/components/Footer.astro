@@ -1,4 +1,6 @@
 ---
+import site from '../data/site.json';
+
 const currentYear = new Date().getFullYear();
 ---
 
@@ -24,16 +26,16 @@ const currentYear = new Date().getFullYear();
         <ul class="mt-4 space-y-2 font-mono text-sm text-stone-grey">
           <li class="flex justify-between">
             <span>Mon – Sun</span>
-            <span class="text-flour-cream">12:00 PM – 4:00 AM</span>
+            <span class="text-flour-cream">{Object.values(site.hours)[0]}</span>
           </li>
         </ul>
         <h3 class="mt-8 font-display text-lg uppercase tracking-wide text-flour-cream">Contact</h3>
         <ul class="mt-4 space-y-2 font-body text-sm text-stone-grey">
-          <li>55 Jalan Wangsa Delima 5</li>
-          <li>Wangsa Maju, Kuala Lumpur</li>
+          <li>{site.address.street}</li>
+          <li>{site.address.locality}, {site.address.region}</li>
           <li>
-            <a href="tel:+60123456789" class="text-flour-cream transition-colors hover:text-ember-orange">
-              +60 12-345 6789
+            <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="text-flour-cream transition-colors hover:text-ember-orange">
+              {site.phone}
             </a>
           </li>
         </ul>
@@ -54,7 +56,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href="https://www.foodpanda.my"
+              href={site.foodpanda}
               target="_blank"
               rel="noopener noreferrer"
               class="text-stone-grey transition-colors hover:text-ember-orange"
@@ -65,7 +67,7 @@ const currentYear = new Date().getFullYear();
         </ul>
         <div class="mt-8 flex gap-4">
           <a
-            href="https://instagram.com/pizzaiolokl"
+            href={site.social.instagram}
             target="_blank"
             rel="noopener noreferrer"
             class="text-stone-grey transition-colors hover:text-ember-orange"
@@ -74,7 +76,7 @@ const currentYear = new Date().getFullYear();
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </a>
           <a
-            href="https://facebook.com/pizzaiolokl"
+            href={site.social.facebook}
             target="_blank"
             rel="noopener noreferrer"
             class="text-stone-grey transition-colors hover:text-ember-orange"
