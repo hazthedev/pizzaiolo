@@ -11,7 +11,7 @@ export interface Props {
 const {
   title = 'Pizzaiolo Wangsa Maju | Wood-Fired Sourdough Pizza, Open Late',
   description = 'Hand-stretched sourdough pizza, wood-fired in a brick oven. Late-night pizzeria in Wangsa Maju, Kuala Lumpur. Rated 4.9/5 by 690+ pizza lovers. Open till 4am.',
-  image = '/og-image.jpg',
+  image = 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&q=80',
   canonical = Astro.url.pathname,
 } = Astro.props;
 
@@ -62,7 +62,7 @@ const siteUrl = 'https://pizzaiolo.wangsa-maju.com';
       "@context": "https://schema.org",
       "@type": "Restaurant",
       "name": "Pizzaiolo Wangsa Maju",
-      "image": `${siteUrl}/og-image.jpg`,
+      "image": `https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&q=80`,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "55 Jalan Wangsa Delima 5",
