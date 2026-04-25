@@ -1,0 +1,25 @@
+<button
+  id="back-to-top"
+  class="fixed bottom-24 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-stone-grey/30 bg-charred-black/80 text-flour-cream opacity-0 backdrop-blur-sm transition-all duration-300 hover:border-ember-orange hover:text-ember-orange focus-visible:outline-2 focus-visible:outline-ember-orange"
+  aria-label="Back to top"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<script>
+  const btn = document.getElementById('back-to-top');
+  const toggle = () => {
+    if (window.scrollY > 600) {
+      btn!.style.opacity = '1';
+      btn!.style.pointerEvents = 'auto';
+    } else {
+      btn!.style.opacity = '0';
+      btn!.style.pointerEvents = 'none';
+    }
+  };
+  window.addEventListener('scroll', toggle, { passive: true });
+  btn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  toggle();
+</script>
