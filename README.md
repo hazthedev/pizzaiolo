@@ -1,43 +1,75 @@
-# Astro Starter Kit: Minimal
+# Pizzaiolo Wangsa Maju — Landing Site
 
-```sh
-npm create astro@latest -- --template minimal
+A 3-page landing site for Pizzaiolo Wangsa Maju, a wood-fired sourdough pizzeria in Kuala Lumpur.
+
+## Tech Stack
+
+- **Framework:** Astro 5 + TypeScript (strict)
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion (React islands) + CSS animations
+- **Deployment:** Vercel (static)
+- **Analytics:** Vercel Analytics
+- **Forms:** Formspree
+- **Icons:** Lucide React / inline SVG
+
+## Pages
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Home | `/` | Hero, process, signature pizzas, oven, reviews, late-night banner, find us |
+| Menu | `/menu` | Category tabs, filter chips, full menu grid, order CTAs |
+| Story | `/story` | Brand story, dough/fire/pizzaiolo sections, visit us, contact form |
+
+## Development
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Build
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Static output is generated to `dist/`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Environment Variables
 
-Any static assets, like images, can be placed in the `public/` directory.
+Copy `.env.example` to `.env` and fill in:
 
-## 🧞 Commands
+```
+PUBLIC_WHATSAPP_NUMBER=60123456789
+PUBLIC_FORMSPREE_ID=your_formspree_id
+```
 
-All commands are run from the root of the project, from a terminal:
+## Deployment (Vercel)
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Push to GitHub
+2. Import project in Vercel
+3. Framework preset: Astro
+4. Build command: `npm run build`
+5. Output directory: `dist`
+6. Add environment variables
 
-## 👀 Want to learn more?
+## Content Updates
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Menu:** Edit `src/data/menu.json`
+- **Reviews:** Edit `src/data/reviews.json`
+- **Site info:** Edit `src/data/site.json`
+- **Images:** Replace files in `public/images/`
+
+## Image Requirements
+
+Replace placeholder SVGs with real photos:
+
+- `public/images/pizzas/` — top-down pizza shots
+- `public/images/oven/` — oven interior, flames
+- `public/images/process/` — dough, stretching, baking
+- `public/images/interior/` — restaurant atmosphere
+- `public/og-image.jpg` — 1200x630 social share image
+
+## License
+
+Proprietary — built for Pizzaiolo Wangsa Maju.

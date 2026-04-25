@@ -9,7 +9,7 @@ const navLinks = [
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-charred-black/95 backdrop-blur-sm transition-all duration-300">
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-charred-black/95 backdrop-blur-sm transition-all duration-300">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
     <!-- Wordmark -->
     <a href="/" class="font-display text-2xl uppercase tracking-tight text-flour-cream transition-colors hover:text-ember-orange sm:text-3xl">
@@ -17,7 +17,7 @@ const currentPath = Astro.url.pathname;
     </a>
 
     <!-- Desktop Nav -->
-    <nav class="hidden items-center gap-8 md:flex">
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
       {navLinks.map((link) => {
         const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
         return (
@@ -26,6 +26,7 @@ const currentPath = Astro.url.pathname;
             class={`font-body text-sm font-medium uppercase tracking-wider transition-colors ${
               isActive ? 'text-ember-orange' : 'text-flour-cream hover:text-ember-orange'
             }`}
+            aria-current={isActive ? 'page' : undefined}
           >
             {link.label}
           </a>
@@ -44,14 +45,14 @@ const currentPath = Astro.url.pathname;
     <!-- Mobile Menu Button -->
     <button
       id="mobile-menu-btn"
-      class="relative h-10 w-10 md:hidden"
+      class="relative flex h-11 w-11 items-center justify-center md:hidden"
       aria-label="Toggle menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
-      <span class="absolute left-1/2 top-1/2 block h-0.5 w-6 -translate-x-1/2 -translate-y-2 bg-flour-cream transition-transform" id="line-1"></span>
-      <span class="absolute left-1/2 top-1/2 block h-0.5 w-6 -translate-x-1/2 -translate-y-0 bg-flour-cream transition-opacity" id="line-2"></span>
-      <span class="absolute left-1/2 top-1/2 block h-0.5 w-6 -translate-x-1/2 translate-y-2 bg-flour-cream transition-transform" id="line-3"></span>
+      <span class="absolute block h-0.5 w-6 bg-flour-cream transition-transform" id="line-1" style="transform: translateY(-8px);"></span>
+      <span class="absolute block h-0.5 w-6 bg-flour-cream transition-opacity" id="line-2"></span>
+      <span class="absolute block h-0.5 w-6 bg-flour-cream transition-transform" id="line-3" style="transform: translateY(8px);"></span>
     </button>
   </div>
 
@@ -60,6 +61,7 @@ const currentPath = Astro.url.pathname;
     id="mobile-menu"
     class="absolute left-0 right-0 top-full bg-charred-black/98 backdrop-blur-md overflow-hidden transition-all duration-300 md:hidden"
     style="max-height: 0; opacity: 0;"
+    aria-label="Mobile navigation"
   >
     <nav class="flex flex-col gap-4 px-4 py-6">
       {navLinks.map((link) => {
@@ -70,6 +72,7 @@ const currentPath = Astro.url.pathname;
             class={`font-body text-base font-medium uppercase tracking-wider transition-colors ${
               isActive ? 'text-ember-orange' : 'text-flour-cream hover:text-ember-orange'
             }`}
+            aria-current={isActive ? 'page' : undefined}
           >
             {link.label}
           </a>
@@ -93,6 +96,7 @@ const currentPath = Astro.url.pathname;
   const line1 = document.getElementById('line-1');
   const line2 = document.getElementById('line-2');
   const line3 = document.getElementById('line-3');
+  const header = document.getElementById('site-header');
   let open = false;
 
   btn?.addEventListener('click', () => {
@@ -101,15 +105,15 @@ const currentPath = Astro.url.pathname;
     if (open) {
       menu!.style.maxHeight = menu!.scrollHeight + 'px';
       menu!.style.opacity = '1';
-      line1!.style.transform = 'translate(-50%, 0) rotate(45deg)';
+      line1!.style.transform = 'translateY(0) rotate(45deg)';
       line2!.style.opacity = '0';
-      line3!.style.transform = 'translate(-50%, 0) rotate(-45deg)';
+      line3!.style.transform = 'translateY(0) rotate(-45deg)';
     } else {
       menu!.style.maxHeight = '0';
       menu!.style.opacity = '0';
-      line1!.style.transform = '';
+      line1!.style.transform = 'translateY(-8px)';
       line2!.style.opacity = '1';
-      line3!.style.transform = '';
+      line3!.style.transform = 'translateY(8px)';
     }
   });
 
@@ -120,9 +124,20 @@ const currentPath = Astro.url.pathname;
       btn?.setAttribute('aria-expanded', 'false');
       menu!.style.maxHeight = '0';
       menu!.style.opacity = '0';
-      line1!.style.transform = '';
+      line1!.style.transform = 'translateY(-8px)';
       line2!.style.opacity = '1';
-      line3!.style.transform = '';
+      line3!.style.transform = 'translateY(8px)';
     });
   });
+
+  // Scroll hairline
+  const updateHeader = () => {
+    if (window.scrollY > 10) {
+      header?.classList.add('border-b', 'border-stone-grey/20');
+    } else {
+      header?.classList.remove('border-b', 'border-stone-grey/20');
+    }
+  };
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
 </script>
