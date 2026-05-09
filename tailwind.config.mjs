@@ -4,26 +4,48 @@ export default {
   theme: {
     extend: {
       colors: {
-        'charred-black': '#161210',
-        'smoke-brown': '#241B16',
-        'warm-paper': '#F2EBDA',
-        'flour-cream': '#EFE6D2',
-        'ember-orange': '#E55B1E',
-        'tomato-red': '#A8261A',
-        'olive-green': '#5C6B3E',
-        'stone-grey': '#594E47',
+        // Legacy aliases — remapped to the new Neapolitan palette so existing markup stays valid
+        'charred-black': '#2a221c',   // --char
+        'smoke-brown': '#3a2d23',
+        'warm-paper': '#f3e8d2',      // --semolina
+        'flour-cream': '#f3e8d2',
+        'ember-orange': '#c14d2c',    // --terracotta
+        'tomato-red': '#a83423',      // --tomato
+        'olive-green': '#87967a',     // --basil
+        'stone-grey': '#6b5d4f',
+        // New canonical names
+        terracotta: {
+          DEFAULT: '#c14d2c',
+          deep: '#9c3a1f',
+        },
+        char: {
+          DEFAULT: '#2a221c',
+          deep: '#1a140f',
+        },
+        semolina: {
+          DEFAULT: '#f3e8d2',
+          warm: '#ead8b3',
+        },
+        basil: {
+          DEFAULT: '#87967a',
+          deep: '#5d6c52',
+        },
+        tomato: '#a83423',
+        gold: '#c9a256',
       },
       fontFamily: {
-        display: ['Anton', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
-        mono: ['IBM Plex Mono', 'monospace'],
-        accent: ['Caveat', 'cursive'],
-        italic: ['Playfair Display', 'serif'],
+        display: ['"Playfair Display"', '"DM Serif Display"', 'Georgia', 'serif'],
+        cinzel: ['Cinzel', '"Playfair Display"', 'serif'],
+        body: ['Lora', '"EB Garamond"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'IBM Plex Mono', 'monospace'],
+        accent: ['"Caveat"', 'cursive'],
+        italic: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       animation: {
         'flame-flicker': 'flame-flicker 4s ease-in-out infinite',
         marquee: 'marquee 60s linear infinite',
         'slide-up': 'slide-up 0.6s ease-out forwards',
+        'spin-slow': 'spin-slow 38s linear infinite',
       },
       keyframes: {
         'flame-flicker': {
@@ -37,6 +59,9 @@ export default {
         'slide-up': {
           from: { opacity: '0', transform: 'translateY(24px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'spin-slow': {
+          to: { transform: 'rotate(360deg)' },
         },
       },
     },

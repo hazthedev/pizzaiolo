@@ -9,11 +9,20 @@ const navLinks = [
 const currentPath = Astro.url.pathname;
 ---
 
-<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-charred-black/95 backdrop-blur-sm transition-all duration-300">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-    <!-- Wordmark -->
-    <a href="/" class="font-display text-2xl uppercase tracking-tight text-flour-cream transition-colors hover:text-ember-orange sm:text-3xl">
-      Pizzaiolo
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(42,34,28,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(193,77,44,0.25);">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <!-- Wordmark with stamp circle -->
+    <a href="/" class="group flex items-center gap-3 text-semolina transition-colors hover:text-terracotta">
+      <span class="stamp h-9 w-9 text-terracotta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 12 L21 12 M12 3 L12 21 M5.5 5.5 L18.5 18.5 M18.5 5.5 L5.5 18.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-cinzel text-[0.6rem] uppercase tracking-[0.32em] text-terracotta">Forno a Legna</span>
+        <span class="font-display text-2xl tracking-tight sm:text-[1.7rem]">Pizzaiolo</span>
+      </span>
     </a>
 
     <!-- Desktop Nav -->
@@ -23,8 +32,8 @@ const currentPath = Astro.url.pathname;
         return (
           <a
             href={link.href}
-            class={`font-body text-sm font-medium uppercase tracking-wider transition-colors ${
-              isActive ? 'text-ember-orange' : 'text-flour-cream hover:text-ember-orange'
+            class={`font-cinzel text-[0.7rem] font-semibold uppercase tracking-[0.2em] transition-colors ${
+              isActive ? 'text-terracotta' : 'text-semolina hover:text-terracotta'
             }`}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -36,7 +45,7 @@ const currentPath = Astro.url.pathname;
         href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || ''}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-none bg-ember-orange px-4 py-2 font-body text-sm font-semibold uppercase tracking-wider text-charred-black transition-colors hover:bg-tomato-red"
+        class="embossed border-2 border-terracotta-deep bg-terracotta px-4 py-2 font-cinzel text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-semolina transition-colors hover:bg-terracotta-deep"
       >
         WhatsApp
       </a>
@@ -50,17 +59,17 @@ const currentPath = Astro.url.pathname;
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
-      <span class="absolute block h-0.5 w-6 bg-flour-cream transition-transform" id="line-1" style="transform: translateY(-8px);"></span>
-      <span class="absolute block h-0.5 w-6 bg-flour-cream transition-opacity" id="line-2"></span>
-      <span class="absolute block h-0.5 w-6 bg-flour-cream transition-transform" id="line-3" style="transform: translateY(8px);"></span>
+      <span class="absolute block h-0.5 w-6 bg-semolina transition-transform" id="line-1" style="transform: translateY(-8px);"></span>
+      <span class="absolute block h-0.5 w-6 bg-semolina transition-opacity" id="line-2"></span>
+      <span class="absolute block h-0.5 w-6 bg-semolina transition-transform" id="line-3" style="transform: translateY(8px);"></span>
     </button>
   </div>
 
   <!-- Mobile Menu -->
   <div
     id="mobile-menu"
-    class="absolute left-0 right-0 top-full bg-charred-black/98 backdrop-blur-md overflow-hidden transition-all duration-300 md:hidden"
-    style="max-height: 0; opacity: 0;"
+    class="absolute left-0 right-0 top-full overflow-hidden transition-all duration-300 md:hidden"
+    style="max-height: 0; opacity: 0; background: rgba(26,20,15,0.98); backdrop-filter: blur(10px);"
     aria-label="Mobile navigation"
   >
     <nav class="flex flex-col gap-4 px-4 py-6">
@@ -69,8 +78,8 @@ const currentPath = Astro.url.pathname;
         return (
           <a
             href={link.href}
-            class={`font-body text-base font-medium uppercase tracking-wider transition-colors ${
-              isActive ? 'text-ember-orange' : 'text-flour-cream hover:text-ember-orange'
+            class={`font-cinzel text-sm font-semibold uppercase tracking-[0.2em] transition-colors ${
+              isActive ? 'text-terracotta' : 'text-semolina hover:text-terracotta'
             }`}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -82,7 +91,7 @@ const currentPath = Astro.url.pathname;
         href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || ''}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-2 inline-block w-fit rounded-none bg-ember-orange px-6 py-3 font-body text-base font-semibold uppercase tracking-wider text-charred-black"
+        class="mt-2 inline-block w-fit border-2 border-terracotta-deep bg-terracotta px-6 py-3 font-cinzel text-sm font-semibold uppercase tracking-[0.2em] text-semolina"
       >
         WhatsApp Us
       </a>

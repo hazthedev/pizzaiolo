@@ -1,39 +1,33 @@
 ---
 ---
 
-<section class="overflow-hidden bg-tomato-red py-5">
+<section class="relative overflow-hidden bg-tomato py-3" style="background-image: linear-gradient(180deg, #a83423 0%, #9c3a1f 50%, #a83423 100%); border-top: 4px double rgba(243,232,210,0.35); border-bottom: 4px double rgba(243,232,210,0.35);">
   <div class="animate-marquee flex w-max whitespace-nowrap" aria-hidden="true">
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
-    <span class="mx-8 font-display text-lg uppercase tracking-wide text-flour-cream">
-      Open till 4am · Fire still going ·
-    </span>
+    {Array.from({ length: 8 }).map(() => (
+      <span class="mx-6 flex items-center gap-4 font-cinzel text-base uppercase tracking-[0.3em] text-semolina sm:text-lg">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 1 C 4 4, 4 6, 7 7 C 10 6, 10 4, 7 1 Z M7 13 C 10 10, 10 8, 7 7 C 4 8, 4 10, 7 13 Z" fill="currentColor"/>
+        </svg>
+        Open till 4am
+        <span class="text-semolina/60">·</span>
+        Fire still going
+        <span class="text-semolina/60">·</span>
+      </span>
+    ))}
   </div>
 
-  <div class="mx-auto max-w-7xl px-4 py-10 text-center sm:px-6 lg:px-8">
-    <h2 class="font-display text-3xl uppercase tracking-tight text-flour-cream sm:text-4xl">
-      Open till 4am. Fire still going.
+  <div class="relative mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 lg:px-8">
+    <!-- moon SVG -->
+    <svg class="mx-auto mb-4 text-semolina/80" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M30 4 C 16 4, 6 14, 6 28 C 6 38, 14 42, 22 42 C 16 38, 12 30, 12 22 C 12 14, 16 6, 30 4 Z" fill="currentColor"/>
+      <circle cx="36" cy="14" r="1.5" fill="currentColor"/>
+      <circle cx="40" cy="22" r="1" fill="currentColor"/>
+      <circle cx="32" cy="22" r="0.8" fill="currentColor"/>
+    </svg>
+    <h2 class="font-display text-3xl tracking-tight text-semolina sm:text-5xl">
+      Open till <span class="font-italic-display">4am.</span> Fire still going.
     </h2>
-    <p class="mx-auto mt-4 max-w-xl font-body text-base leading-relaxed text-flour-cream/80">
+    <p class="mx-auto mt-4 max-w-xl font-body text-base italic leading-relaxed text-semolina/85">
       For the supper crowd, the after-shift, and the can't-sleep-need-pizza nights.
     </p>
   </div>

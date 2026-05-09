@@ -15,20 +15,26 @@ import MenuGrid from '../components/MenuGrid';
   <Navbar />
   <main id="main">
     <!-- Menu Hero -->
-    <section class="relative flex min-h-[50vh] items-center justify-center bg-charred-black pt-20">
-      <div class="pointer-events-none absolute inset-0 animate-flame-flicker">
+    <section class="relative flex min-h-[50vh] items-center justify-center overflow-hidden tex-char pt-20">
+      <div class="pointer-events-none absolute inset-0 animate-wood-flicker">
         <div
-          class="absolute left-1/2 top-1/2 h-[60vh] w-[60vh] -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style="background: radial-gradient(circle, rgba(229,91,30,0.1) 0%, rgba(22,18,16,0) 70%);"
+          class="absolute left-1/2 top-1/2 h-[60vh] w-[60vh] -translate-x-1/2 -translate-y-1/2 rounded-full animate-flame-flicker"
+          style="background: radial-gradient(circle, rgba(193,77,44,0.22) 0%, rgba(42,34,28,0) 72%);"
         ></div>
       </div>
+      <!-- spinning wheat-stamp badge -->
+      <svg class="pointer-events-none absolute right-6 top-24 hidden animate-spin-slow opacity-50 lg:block" width="160" height="160" viewBox="0 0 160 160" aria-hidden="true">
+        <defs><path id="menuCurve" d="M 80,80 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"/></defs>
+        <circle cx="80" cy="80" r="68" fill="none" stroke="#c14d2c" stroke-width="1"/>
+        <text fill="#c14d2c" font-family="Cinzel,serif" font-size="9" letter-spacing="5">
+          <textPath href="#menuCurve" startOffset="0">·  IL MENU  ·  WANGSA MAJU  ·  </textPath>
+        </text>
+      </svg>
       <div class="relative z-10 mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="The Menu"
-          title="Sourdough crust, real ingredients, no shortcuts."
-          align="center"
-          tag="h1"
-        />
+        <p class="font-cinzel text-[0.7rem] uppercase tracking-[0.4em] text-terracotta">— Il Menu —</p>
+        <h1 class="mt-5 font-display text-4xl tracking-tight text-semolina sm:text-6xl lg:text-7xl">
+          Sourdough crust, <span class="font-italic-display text-terracotta">real ingredients</span>, no shortcuts.
+        </h1>
       </div>
     </section>
 
@@ -36,12 +42,13 @@ import MenuGrid from '../components/MenuGrid';
     <MenuGrid client:load />
 
     <!-- Order CTA -->
-    <section class="bg-smoke-brown py-20 sm:py-28">
+    <section class="relative overflow-hidden tex-char py-24 sm:py-32" style="border-top: 4px double rgba(193,77,44,0.4);">
       <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 class="font-display text-4xl uppercase tracking-tight text-flour-cream sm:text-5xl">
-          Hungry?
+        <p class="font-cinzel text-[0.7rem] uppercase tracking-[0.4em] text-terracotta">— Buon Appetito —</p>
+        <h2 class="mt-4 font-display text-4xl tracking-tight text-semolina sm:text-6xl">
+          <span class="font-italic-display text-terracotta">Hungry?</span>
         </h2>
-        <p class="mx-auto mt-4 max-w-xl font-body text-base text-stone-grey">
+        <p class="mx-auto mt-4 max-w-xl font-body text-base italic text-semolina/75">
           Pre-orders, reservations, or just to ask what's good tonight.
         </p>
         <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

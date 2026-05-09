@@ -6,19 +6,40 @@ import menu from '../data/menu.json';
 const signaturePizzas = menu.filter((item) => item.isSignature).slice(0, 3);
 ---
 
-<section class="bg-smoke-brown py-20 sm:py-28">
+<section class="relative overflow-hidden tex-linen py-24 sm:py-32">
+  <!-- Decorative tomato vine on top -->
+  <svg class="pointer-events-none absolute -top-2 left-1/2 h-16 w-72 -translate-x-1/2 text-basil-deep" viewBox="0 0 288 64" fill="none" aria-hidden="true">
+    <path d="M10 32 C 60 8, 100 56, 144 32 C 188 8, 228 56, 278 32" stroke="currentColor" stroke-width="2" />
+    <g fill="#a83423" stroke="#5d6c52" stroke-width="1">
+      <circle cx="60" cy="20" r="6"/>
+      <circle cx="144" cy="40" r="7"/>
+      <circle cx="228" cy="20" r="6"/>
+    </g>
+    <g fill="#5d6c52">
+      <ellipse cx="44" cy="32" rx="6" ry="3" transform="rotate(-30 44 32)"/>
+      <ellipse cx="100" cy="36" rx="6" ry="3" transform="rotate(30 100 36)"/>
+      <ellipse cx="188" cy="36" rx="6" ry="3" transform="rotate(-30 188 36)"/>
+      <ellipse cx="244" cy="32" rx="6" ry="3" transform="rotate(30 244 32)"/>
+    </g>
+  </svg>
+
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div data-scroll-reveal data-delay="0">
-      <SectionHeading
-        eyebrow="From the Oven"
-        title="The ones we'd order ourselves."
-        subtitle="A short list, taken seriously."
-        align="center"
-        class="mb-14"
-      />
+    <div data-scroll-reveal data-delay="0" class="text-center">
+      <p class="font-cinzel text-[0.7rem] uppercase tracking-[0.4em] text-terracotta">— Dalla Cucina —</p>
+      <h2 class="mt-4 font-display text-4xl tracking-tight text-char sm:text-5xl lg:text-6xl">
+        The ones <span class="font-italic-display text-terracotta">we'd order</span> ourselves.
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl font-body text-base italic leading-relaxed text-char/70 sm:text-lg">
+        A short list, taken seriously.
+      </p>
+      <div class="divider-deco mx-auto mt-6 max-w-xs">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M11 2 L11 20 M11 6 C 7 6, 5 8, 5 12 M11 6 C 15 6, 17 8, 17 12 M11 11 C 7 11, 5 13, 5 17 M11 11 C 15 11, 17 13, 17 17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </div>
     </div>
 
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {signaturePizzas.map((pizza, i) => (
         <div data-scroll-reveal data-delay={(i + 1) * 0.1}>
           <MenuItem
@@ -34,10 +55,10 @@ const signaturePizzas = menu.filter((item) => item.isSignature).slice(0, 3);
       ))}
     </div>
 
-    <div class="mt-12 text-center" data-scroll-reveal data-delay="0.3">
+    <div class="mt-14 text-center" data-scroll-reveal data-delay="0.3">
       <a
         href="/menu"
-        class="inline-block font-body text-sm font-semibold uppercase tracking-wider text-ember-orange transition-colors hover:text-tomato-red"
+        class="hand-underline inline-block font-cinzel text-[0.75rem] font-semibold uppercase tracking-[0.3em] text-terracotta transition-colors hover:text-terracotta-deep"
       >
         View Full Menu →
       </a>

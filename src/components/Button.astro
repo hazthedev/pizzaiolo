@@ -20,21 +20,21 @@ const {
 } = Astro.props;
 
 const baseStyles =
-  'inline-flex items-center justify-center font-body font-semibold rounded-none transition-all duration-200 focus-visible:outline-2 focus-visible:outline-ember-orange focus-visible:outline-offset-2';
+  'embossed inline-flex items-center justify-center gap-2 font-cinzel font-semibold uppercase tracking-[0.18em] focus-visible:outline-2 focus-visible:outline-terracotta focus-visible:outline-offset-2';
 
-const variantStyles = {
+const variantStyles: Record<string, string> = {
   primary:
-    'bg-ember-orange text-charred-black hover:bg-tomato-red active:scale-95',
+    'bg-terracotta text-semolina border-2 border-terracotta-deep shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_-2px_0_rgba(0,0,0,0.18)_inset] hover:bg-terracotta-deep',
   outline:
-    'border-2 border-ember-orange text-ember-orange hover:bg-ember-orange hover:text-charred-black active:scale-95',
+    'border-2 border-current text-terracotta bg-semolina/0 hover:bg-terracotta hover:text-semolina',
   ghost:
-    'text-flour-cream hover:text-ember-orange active:scale-95',
+    'text-semolina hover:text-terracotta',
 };
 
-const sizeStyles = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
+const sizeStyles: Record<string, string> = {
+  sm: 'px-4 py-2 text-[0.7rem]',
+  md: 'px-6 py-3 text-xs',
+  lg: 'px-8 py-4 text-sm',
 };
 
 const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;

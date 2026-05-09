@@ -1,37 +1,44 @@
 ---
-import SectionHeading from '../components/SectionHeading.astro';
 import reviews from '../data/reviews.json';
 import site from '../data/site.json';
 ---
 
-<section class="bg-charred-black py-20 sm:py-28">
+<section class="relative overflow-hidden tex-linen py-24 sm:py-32">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div data-scroll-reveal data-delay="0">
-      <SectionHeading
-        title={`${site.rating.value} / 5 from ${site.rating.count}+ pizza lovers on Google`}
-        align="center"
-        class="mb-14"
-      />
+    <div data-scroll-reveal class="mb-14 text-center">
+      <p class="font-cinzel text-[0.7rem] uppercase tracking-[0.4em] text-terracotta">— Vox Populi —</p>
+      <h2 class="mx-auto mt-4 max-w-3xl font-display text-3xl tracking-tight text-char sm:text-4xl lg:text-5xl">
+        <span class="font-italic-display text-terracotta">{site.rating.value} / 5</span> from {site.rating.count}+ pizza lovers on Google
+      </h2>
+      <div class="mt-6 inline-flex items-center gap-1 text-terracotta">
+        {Array.from({ length: 5 }).map(() => (
+          <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+        ))}
+      </div>
     </div>
 
-    <div class="grid gap-6 sm:grid-cols-3">
+    <div class="grid gap-8 sm:grid-cols-3">
       {reviews.map((review, i) => (
-        <div class="bg-warm-paper p-6 text-charred-black" data-scroll-reveal data-delay={(i + 1) * 0.1}>
-          <div class="flex gap-1">
+        <article class="paper-card embossed relative p-7 text-char" data-scroll-reveal data-delay={(i + 1) * 0.1}>
+          <!-- big quote ornament -->
+          <span class="absolute -top-4 left-5 font-display text-[5rem] leading-none text-terracotta/30" aria-hidden="true">"</span>
+          <div class="relative flex gap-1">
             {Array.from({ length: review.rating }).map(() => (
-              <svg class="h-4 w-4 text-ember-orange" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="h-4 w-4 text-terracotta" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
             ))}
           </div>
-          <p class="mt-4 font-body text-sm leading-relaxed text-charred-black/80">
-            "{review.quote}"
+          <p class="relative mt-4 font-body text-base italic leading-relaxed text-char/85">
+            {review.quote}
           </p>
-          <div class="mt-6 flex items-center justify-between">
-            <span class="font-display text-sm uppercase tracking-wide">{review.name}</span>
-            <span class="font-mono text-xs text-stone-grey">{review.date}</span>
+          <div class="relative mt-6 flex items-center justify-between border-t border-char/15 pt-4">
+            <span class="font-cinzel text-sm uppercase tracking-[0.18em] text-char">{review.name}</span>
+            <span class="font-cinzel text-[0.65rem] uppercase tracking-[0.2em] text-char/50">{review.date}</span>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   </div>

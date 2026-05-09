@@ -53,11 +53,11 @@ const siteUrl = 'https://pizzaiolo.wangsa-maju.com';
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Fonts -->
+    <!-- Fonts: Rustic Neapolitan x Art-deco Italian poster -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,600;1,800&family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -83,13 +83,14 @@ const siteUrl = 'https://pizzaiolo.wangsa-maju.com';
       }
     })} />
   </head>
-  <body class="min-h-dvh bg-charred-black text-flour-cream antialiased">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-ember-orange focus:px-4 focus:py-2 focus:text-charred-black">
+  <body class="min-h-dvh text-char antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-terracotta focus:px-4 focus:py-2 focus:text-semolina">
       Skip to main content
     </a>
     <slot />
     <BackToTop />
     <GlobalScripts />
+    <script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" is:inline></script>
     <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>

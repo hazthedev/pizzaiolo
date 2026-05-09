@@ -20,45 +20,82 @@ const {
 } = Astro.props;
 ---
 
-<div class="group relative overflow-hidden bg-warm-paper text-charred-black transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_-12px_rgba(229,91,30,0.35)]">
-  {image && (
-    <div class="relative aspect-[4/3] overflow-hidden">
+<article class="paper-card embossed group relative overflow-hidden text-char">
+  <div class="relative aspect-[4/3] overflow-hidden bg-semolina-warm">
+    <!-- Rustic SVG pizza-wheel placeholder visible behind any photo -->
+    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 400 300" aria-hidden="true">
+      <defs>
+        <pattern id={`crumb-${name.replace(/\W/g,'')}`} x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="4" r="0.7" fill="#2a221c" opacity="0.18"/>
+          <circle cx="9" cy="10" r="0.5" fill="#2a221c" opacity="0.12"/>
+          <circle cx="11" cy="3" r="0.6" fill="#c14d2c" opacity="0.18"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="300" fill="#ead8b3"/>
+      <rect width="400" height="300" fill={`url(#crumb-${name.replace(/\W/g,'')})`}/>
+      <!-- pizza wheel -->
+      <g transform="translate(200,150)">
+        <circle r="118" fill="#2a221c" opacity="0.06"/>
+        <circle r="108" fill="#e6c382"/>
+        <circle r="98" fill="#c14d2c" opacity="0.85"/>
+        <!-- slice cut out -->
+        <path d="M0,0 L 105,-30 A 110,110 0 0,1 105,30 Z" fill="#ead8b3" stroke="#2a221c" stroke-width="1" stroke-opacity="0.2"/>
+        <!-- toppings -->
+        <circle cx="-30" cy="-40" r="9" fill="#a83423"/>
+        <circle cx="20" cy="-50" r="7" fill="#a83423"/>
+        <circle cx="-50" cy="20" r="8" fill="#a83423"/>
+        <circle cx="40" cy="40" r="9" fill="#a83423"/>
+        <circle cx="-15" cy="55" r="7" fill="#a83423"/>
+        <ellipse cx="-60" cy="-20" rx="6" ry="4" fill="#87967a"/>
+        <ellipse cx="55" cy="-15" rx="6" ry="4" fill="#87967a" transform="rotate(40 55 -15)"/>
+        <ellipse cx="-25" cy="30" rx="5" ry="3" fill="#5d6c52"/>
+        <circle r="108" fill="none" stroke="#2a221c" stroke-width="2" stroke-opacity="0.35"/>
+      </g>
+    </svg>
+    {image && (
       <img
         src={image}
         alt={name}
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        class="relative h-full w-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
         loading="lazy"
+        style="filter: sepia(0.18) saturate(1.05) contrast(1.02);"
       />
-      {isSignature && (
-        <span class="absolute left-3 top-3 bg-ember-orange px-2 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-charred-black">
-          🔥 Signature
+    )}
+    <!-- corner ornament -->
+    <svg class="pointer-events-none absolute right-2 bottom-2 h-8 w-8 text-char/40" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M2 30 L 14 18 M2 30 L 8 30 M2 30 L 2 24 M30 2 L 18 14 M30 2 L 24 2 M30 2 L 30 8" stroke="currentColor" stroke-width="1.4"/>
+    </svg>
+    {isSignature && (
+      <div class="absolute left-3 top-3">
+        <span class="stamp h-14 w-14 rotate-[-8deg] bg-tomato/95 text-semolina shadow-md">
+          <span class="font-cinzel text-[0.55rem] uppercase leading-tight tracking-[0.15em]">Della<br/>Casa</span>
         </span>
-      )}
-    </div>
-  )}
-  <div class="p-5">
+      </div>
+    )}
+  </div>
+  <div class="relative p-5">
     <div class="flex items-start justify-between gap-4">
-      <h3 class="font-display text-2xl uppercase tracking-tight">{name}</h3>
-      <span class="shrink-0 font-mono text-lg font-semibold text-ember-orange">
+      <h3 class="font-display text-2xl tracking-tight">{name}</h3>
+      <span class="ribbon shrink-0 -translate-y-1 px-3 py-1 text-[0.7rem]">
         RM {price}
       </span>
     </div>
-    <p class="mt-1 font-italic text-sm italic text-stone-grey">
-      {ingredients.join(', ')}
+    <p class="mt-2 font-body text-sm italic text-char/70">
+      {ingredients.join(' · ')}
     </p>
     {description && (
-      <p class="mt-2 font-body text-sm leading-relaxed text-stone-grey">
+      <p class="mt-2 font-body text-sm leading-relaxed text-char/75">
         {description}
       </p>
     )}
     {tags.length > 0 && (
       <div class="mt-3 flex flex-wrap gap-2">
         {tags.map((tag) => (
-          <span class="rounded-full bg-charred-black/5 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-charred-black/70">
+          <span class="border border-char/25 bg-semolina-warm/60 px-2.5 py-0.5 font-cinzel text-[0.6rem] uppercase tracking-[0.18em] text-char/70">
             {tag}
           </span>
         ))}
       </div>
     )}
   </div>
-</div>
+</article>

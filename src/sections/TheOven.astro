@@ -1,28 +1,60 @@
 ---
 ---
 
-<section class="relative overflow-hidden bg-charred-black py-24 sm:py-36">
-  <!-- Background image with ember overlay -->
-  <div class="absolute inset-0">
-    <img
-      src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80"
-      alt="Wood-fired brick oven"
-      class="h-full w-full object-cover opacity-40"
-      loading="lazy"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-charred-black via-charred-black/60 to-charred-black"></div>
+<section class="relative overflow-hidden tex-char py-28 sm:py-40">
+  <!-- Embered background glow -->
+  <div class="pointer-events-none absolute inset-0 animate-wood-flicker">
     <div
-      class="absolute inset-0 animate-flame-flicker"
-      style="background: radial-gradient(circle at center, rgba(229,91,30,0.12) 0%, transparent 70%);"
+      class="absolute left-1/2 top-1/2 h-[80vh] w-[80vh] -translate-x-1/2 -translate-y-1/2 rounded-full animate-flame-flicker"
+      style="background: radial-gradient(circle, rgba(193,77,44,0.32) 0%, rgba(168,52,35,0.18) 30%, rgba(42,34,28,0) 70%);"
     ></div>
   </div>
 
-  <div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8" data-scroll-reveal data-delay="0">
-    <p class="font-italic text-3xl italic leading-snug text-flour-cream sm:text-4xl lg:text-5xl">
+  <!-- Curved-text-on-path circular badge — left side -->
+  <div class="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 lg:block">
+    <svg class="animate-spin-slow" width="180" height="180" viewBox="0 0 180 180" aria-hidden="true">
+      <defs>
+        <path id="ovenCurve" d="M 90,90 m -68,0 a 68,68 0 1,1 136,0 a 68,68 0 1,1 -136,0" />
+      </defs>
+      <circle cx="90" cy="90" r="78" fill="none" stroke="#c14d2c" stroke-width="1" opacity="0.6"/>
+      <circle cx="90" cy="90" r="64" fill="none" stroke="#c14d2c" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.6"/>
+      <text fill="#c14d2c" font-family="Cinzel,serif" font-size="10" letter-spacing="5" opacity="0.85">
+        <textPath href="#ovenCurve" startOffset="0">·  480°  ·  CELSIUS  ·  90  ·  SECONDS  ·  </textPath>
+      </text>
+      <g transform="translate(90,90)" stroke="#c14d2c" fill="none" stroke-width="1.4" opacity="0.85">
+        <path class="animate-flame-flicker" d="M 0 16 C -10 -8, 6 -8, 0 -22 C 8 -10, 16 0, 8 16 Z" fill="#c14d2c"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Curved-text-on-path circular badge — right side -->
+  <div class="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 lg:block">
+    <svg class="animate-spin-slow-rev" width="180" height="180" viewBox="0 0 180 180" aria-hidden="true">
+      <defs>
+        <path id="ovenCurve2" d="M 90,90 m -68,0 a 68,68 0 1,1 136,0 a 68,68 0 1,1 -136,0" />
+      </defs>
+      <circle cx="90" cy="90" r="78" fill="none" stroke="#87967a" stroke-width="1" opacity="0.6"/>
+      <text fill="#87967a" font-family="Cinzel,serif" font-size="10" letter-spacing="5" opacity="0.85">
+        <textPath href="#ovenCurve2" startOffset="0">·  FORNO A LEGNA  ·  NAPOLI  ·  </textPath>
+      </text>
+      <g transform="translate(90,90)" stroke="#87967a" fill="none" stroke-width="1.4" opacity="0.85">
+        <path d="M -16 0 C 0 -16, 16 0, 0 16 Z M -8 0 C 0 -8, 8 0, 0 8 Z" fill="#87967a" opacity="0.9"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8" data-scroll-reveal>
+    <p class="font-cinzel text-[0.7rem] uppercase tracking-[0.4em] text-terracotta">— Il Cuore —</p>
+    <p class="mt-6 font-italic-display text-4xl leading-[1.05] text-semolina sm:text-5xl lg:text-6xl">
       Everything passes through here.
     </p>
-    <p class="mx-auto mt-8 max-w-2xl font-body text-base leading-relaxed text-stone-grey sm:text-lg">
-      The oven runs at 480°C. Pizzas cook in under 90 seconds. The crust comes out blistered, smoky, alive. Anything less and we're just heating dough.
+    <p class="mx-auto mt-8 max-w-2xl font-body text-base leading-relaxed text-semolina/75 sm:text-lg">
+      The oven runs at <span class="font-semibold text-terracotta">480°C</span>. Pizzas cook in under <span class="font-semibold text-terracotta">90 seconds</span>. The crust comes out blistered, smoky, alive. Anything less and we're just heating dough.
     </p>
+    <div class="mx-auto mt-10 flex max-w-md items-center gap-3 text-terracotta/60">
+      <span class="block h-px flex-1 bg-current"></span>
+      <span class="font-cinzel text-xs tracking-[0.4em]">·  ·  ·</span>
+      <span class="block h-px flex-1 bg-current"></span>
+    </div>
   </div>
 </section>

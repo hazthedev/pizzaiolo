@@ -2,67 +2,310 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===========================================================
+   PIZZAIOLO — Rustic Neapolitan x Art-Deco Italian Poster
+   =========================================================== */
+:root {
+  --terracotta: #c14d2c;
+  --terracotta-deep: #9c3a1f;
+  --char: #2a221c;
+  --char-deep: #1a140f;
+  --semolina: #f3e8d2;
+  --semolina-warm: #ead8b3;
+  --basil: #87967a;
+  --basil-deep: #5d6c52;
+  --tomato: #a83423;
+  --ink: #221814;
+  --gold: #c9a256;
+}
+
 /* Base styles */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #161210;
-  color: #EFE6D2;
+  font-family: 'Lora', 'EB Garamond', Georgia, serif;
+  background-color: var(--semolina);
+  color: var(--char);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  /* Linen-paper grain background — applied site-wide via body */
+  background-image:
+    /* flour-dust speckles */
+    radial-gradient(circle at 17% 23%, rgba(42,34,28,0.05) 0.7px, transparent 1.2px),
+    radial-gradient(circle at 73% 61%, rgba(42,34,28,0.04) 0.6px, transparent 1px),
+    radial-gradient(circle at 41% 88%, rgba(42,34,28,0.04) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 88% 14%, rgba(42,34,28,0.03) 0.5px, transparent 0.9px),
+    /* linen weave */
+    repeating-linear-gradient(0deg, rgba(42,34,28,0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(42,34,28,0.025) 0 1px, transparent 1px 3px),
+    /* warm paper wash */
+    radial-gradient(ellipse at 50% 0%, rgba(193,77,44,0.06), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(135,150,122,0.08), transparent 55%);
+  background-size: 240px 240px, 320px 320px, 200px 200px, 380px 380px, auto, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+/* Display heading default */
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', 'DM Serif Display', Georgia, serif;
+  letter-spacing: -0.005em;
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-flame-flicker,
   .animate-marquee,
-  .animate-slide-up {
+  .animate-slide-up,
+  .animate-steam,
+  .animate-wood-flicker,
+  .animate-ribbon-unfurl,
+  .animate-spin-slow {
     animation: none;
   }
-
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 }
 
 /* Focus states */
 :focus-visible {
-  outline: 2px solid #E55B1E;
-  outline-offset: 2px;
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
 }
 
-/* Selection */
 ::selection {
-  background-color: #E55B1E;
-  color: #161210;
+  background-color: var(--terracotta);
+  color: var(--semolina);
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #161210;
-}
-
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--semolina-warm); }
 ::-webkit-scrollbar-thumb {
-  background: #594E47;
-  border-radius: 4px;
+  background: var(--char);
+  border: 2px solid var(--semolina-warm);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--terracotta); }
+
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ===== Textures & ornaments ===== */
+.tex-linen {
+  background-color: var(--semolina);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(42,34,28,0.05) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 70% 70%, rgba(42,34,28,0.04) 0.6px, transparent 1px),
+    repeating-linear-gradient(0deg, rgba(42,34,28,0.03) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(42,34,28,0.03) 0 1px, transparent 1px 4px);
+  background-size: 220px 220px, 180px 180px, auto, auto;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #E55B1E;
+.tex-wood {
+  background-color: #6b3f24;
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.18) 0 1px,
+      transparent 1px 7px,
+      rgba(0,0,0,0.10) 7px 8px,
+      transparent 8px 22px),
+    repeating-linear-gradient(90deg,
+      rgba(255,220,170,0.04) 0 12px,
+      rgba(0,0,0,0.06) 12px 28px),
+    radial-gradient(ellipse at 30% 50%, rgba(0,0,0,0.25), transparent 60%),
+    linear-gradient(180deg, #7a4a2a, #4d2a14);
 }
 
-/* Hide scrollbar utility */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.tex-char {
+  background-color: var(--char);
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(243,232,210,0.04) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 72% 64%, rgba(193,77,44,0.06) 1px, transparent 1.4px),
+    repeating-linear-gradient(0deg, rgba(243,232,210,0.02) 0 1px, transparent 1px 4px);
+  background-size: 240px 240px, 300px 300px, auto;
 }
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+
+.paper-card {
+  background-color: var(--semolina);
+  background-image:
+    radial-gradient(circle at 25% 35%, rgba(42,34,28,0.05) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 80% 75%, rgba(42,34,28,0.04) 0.6px, transparent 1px);
+  background-size: 200px 200px, 160px 160px;
+  position: relative;
+  border: 1px solid rgba(42,34,28,0.18);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.4) inset,
+    0 0 0 1px rgba(42,34,28,0.04),
+    0 12px 28px -16px rgba(42,34,28,0.35);
+}
+
+/* deckled edge for paper */
+.paper-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 0% 50%, rgba(42,34,28,0.08) 1px, transparent 2px),
+    radial-gradient(circle at 100% 50%, rgba(42,34,28,0.08) 1px, transparent 2px);
+  background-size: 6px 8px;
+  background-repeat: repeat-y;
+  background-position: left, right;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+/* embossed press hover effect */
+.embossed {
+  transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+.embossed:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.5) inset,
+    0 -1px 0 rgba(42,34,28,0.15) inset,
+    0 18px 40px -18px rgba(42,34,28,0.45);
+  filter: contrast(1.04);
+}
+.embossed:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 2px rgba(42,34,28,0.25) inset,
+    0 -1px 0 rgba(255,255,255,0.3) inset;
+}
+
+/* hand-stamped circular badge */
+.stamp {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  position: relative;
+  isolation: isolate;
+}
+.stamp::before, .stamp::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.stamp::before {
+  inset: 4px;
+  border: 1px solid currentColor;
+  opacity: 0.5;
+}
+.stamp::after {
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, transparent 60%, rgba(255,255,255,0.18) 100%),
+    radial-gradient(circle at 70% 70%, rgba(0,0,0,0.10) 0%, transparent 60%);
+  mix-blend-mode: overlay;
+}
+
+/* ribbon banner */
+.ribbon {
+  position: relative;
+  display: inline-block;
+  padding: 0.45rem 1.4rem;
+  background: var(--terracotta);
+  color: var(--semolina);
+  font-family: 'Cinzel', 'Playfair Display', serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.15) inset,
+    0 -2px 0 rgba(0,0,0,0.18) inset;
+}
+.ribbon::before, .ribbon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 100%;
+  background: var(--terracotta-deep);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.ribbon::before { left: -16px; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.ribbon::after  { right: -16px; }
+
+/* ===== Animations ===== */
+@keyframes flame-flicker {
+  0%, 100% { opacity: 0.78; transform: scale(1) translateY(0); }
+  20% { opacity: 1; transform: scale(1.04) translateY(-1px); }
+  45% { opacity: 0.85; transform: scale(0.99) translateY(1px); }
+  70% { opacity: 0.95; transform: scale(1.02) translateY(-0.5px); }
+}
+.animate-flame-flicker { animation: flame-flicker 4s ease-in-out infinite; }
+
+@keyframes wood-flicker {
+  0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(-6deg) brightness(1.08); }
+}
+.animate-wood-flicker { animation: wood-flicker 6s ease-in-out infinite; }
+
+@keyframes steam-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  15%  { opacity: 0.55; }
+  60%  { opacity: 0.35; }
+  100% { transform: translate(8px, -120px) scale(1.6); opacity: 0; }
+}
+.steam-puff {
+  animation: steam-drift 5.5s ease-out infinite;
+  transform-origin: center bottom;
+}
+.steam-puff--2 { animation-delay: 1.2s; animation-duration: 6.2s; }
+.steam-puff--3 { animation-delay: 2.4s; animation-duration: 5.0s; }
+.steam-puff--4 { animation-delay: 3.6s; animation-duration: 6.8s; }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 60s linear infinite; }
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slide-up 0.6s ease-out forwards; }
+
+@keyframes ribbon-unfurl {
+  0% { transform: scaleX(0); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+.animate-ribbon-unfurl {
+  transform-origin: left center;
+  animation: ribbon-unfurl 0.9s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 38s linear infinite; }
+.animate-spin-slow-rev { animation: spin-slow 48s linear infinite reverse; }
+
+/* utility: serif-italic display */
+.font-italic-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* divider — wheat sprig style */
+.divider-deco {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--terracotta);
+}
+.divider-deco::before, .divider-deco::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+/* hand-drawn underline */
+.hand-underline {
+  background-image: linear-gradient(transparent 88%, var(--terracotta) 88%, var(--terracotta) 96%, transparent 96%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 0.05em 0.08em;
 }

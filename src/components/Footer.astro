@@ -4,37 +4,58 @@ import site from '../data/site.json';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-stone-grey/20 bg-charred-black py-12 sm:py-16">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<footer class="relative overflow-hidden tex-char py-16 sm:py-20" style="border-top: 4px double rgba(193,77,44,0.4);">
+  <!-- circular curved-text stamp top center -->
+  <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 opacity-20" aria-hidden="true">
+    <svg class="animate-spin-slow" width="240" height="240" viewBox="0 0 240 240">
+      <defs>
+        <path id="footCurve" d="M 120,120 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0" />
+      </defs>
+      <text fill="#c14d2c" font-family="Cinzel,serif" font-size="13" letter-spacing="6">
+        <textPath href="#footCurve" startOffset="0">·  PIZZAIOLO  ·  WANGSA MAJU  ·  FORNO A LEGNA  ·  </textPath>
+      </text>
+    </svg>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
       <!-- Brand -->
       <div>
-        <a href="/" class="font-display text-3xl uppercase tracking-tight text-flour-cream transition-colors hover:text-ember-orange">
-          Pizzaiolo
+        <a href="/" class="group inline-flex items-center gap-3 text-semolina transition-colors hover:text-terracotta">
+          <span class="stamp h-12 w-12 text-terracotta">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 12 L21 12 M12 3 L12 21 M5.5 5.5 L18.5 18.5 M18.5 5.5 L5.5 18.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="font-cinzel text-[0.6rem] uppercase tracking-[0.32em] text-terracotta">Forno a Legna</span>
+            <span class="font-display text-3xl tracking-tight">Pizzaiolo</span>
+          </span>
         </a>
-        <p class="mt-4 font-body text-sm leading-relaxed text-stone-grey">
+        <p class="mt-5 font-body text-sm italic leading-relaxed text-semolina/70">
           Wood-fired sourdough pizzeria in Wangsa Maju. Slow dough. Real fire. Serious pizza.
         </p>
-        <p class="mt-6 font-accent text-xl text-ember-orange">
+        <p class="mt-6 font-italic-display text-2xl text-terracotta">
           Wood-fired in Wangsa Maju.
         </p>
       </div>
 
       <!-- Hours & Contact -->
       <div>
-        <h3 class="font-display text-lg uppercase tracking-wide text-flour-cream">Hours</h3>
-        <ul class="mt-4 space-y-2 font-mono text-sm text-stone-grey">
+        <h3 class="font-cinzel text-xs uppercase tracking-[0.3em] text-terracotta">— Orario —</h3>
+        <ul class="mt-4 space-y-2 font-body text-sm text-semolina/75">
           <li class="flex justify-between">
-            <span>Mon – Sun</span>
-            <span class="text-flour-cream">{Object.values(site.hours)[0]}</span>
+            <span class="italic">Mon – Sun</span>
+            <span class="text-semolina">{Object.values(site.hours)[0]}</span>
           </li>
         </ul>
-        <h3 class="mt-8 font-display text-lg uppercase tracking-wide text-flour-cream">Contact</h3>
-        <ul class="mt-4 space-y-2 font-body text-sm text-stone-grey">
+        <h3 class="mt-8 font-cinzel text-xs uppercase tracking-[0.3em] text-terracotta">— Contatti —</h3>
+        <ul class="mt-4 space-y-2 font-body text-sm text-semolina/75">
           <li>{site.address.street}</li>
           <li>{site.address.locality}, {site.address.region}</li>
           <li>
-            <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="text-flour-cream transition-colors hover:text-ember-orange">
+            <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="text-semolina transition-colors hover:text-terracotta">
               {site.phone}
             </a>
           </li>
@@ -43,23 +64,23 @@ const currentYear = new Date().getFullYear();
 
       <!-- Links -->
       <div>
-        <h3 class="font-display text-lg uppercase tracking-wide text-flour-cream">Quick Links</h3>
+        <h3 class="font-cinzel text-xs uppercase tracking-[0.3em] text-terracotta">— Menu —</h3>
         <ul class="mt-4 space-y-2 font-body text-sm">
           <li>
-            <a href="/menu" class="text-stone-grey transition-colors hover:text-ember-orange">The Menu</a>
+            <a href="/menu" class="text-semolina/75 transition-colors hover:text-terracotta">The Menu</a>
           </li>
           <li>
-            <a href="/story" class="text-stone-grey transition-colors hover:text-ember-orange">Our Story</a>
+            <a href="/story" class="text-semolina/75 transition-colors hover:text-terracotta">Our Story</a>
           </li>
           <li>
-            <a href="/story#visit" class="text-stone-grey transition-colors hover:text-ember-orange">Find Us</a>
+            <a href="/story#visit" class="text-semolina/75 transition-colors hover:text-terracotta">Find Us</a>
           </li>
           <li>
             <a
               href={site.foodpanda}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-stone-grey transition-colors hover:text-ember-orange"
+              class="text-semolina/75 transition-colors hover:text-terracotta"
             >
               Order on FoodPanda
             </a>
@@ -70,27 +91,27 @@ const currentYear = new Date().getFullYear();
             href={site.social.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-stone-grey transition-colors hover:text-ember-orange"
+            class="stamp h-10 w-10 text-semolina/70 transition-colors hover:text-terracotta"
             aria-label="Instagram"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </a>
           <a
             href={site.social.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-stone-grey transition-colors hover:text-ember-orange"
+            class="stamp h-10 w-10 text-semolina/70 transition-colors hover:text-terracotta"
             aria-label="Facebook"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
           </a>
         </div>
       </div>
     </div>
 
-    <div class="mt-12 border-t border-stone-grey/20 pt-8 text-center">
-      <p class="font-mono text-xs text-stone-grey">
-        © {currentYear} Pizzaiolo Wangsa Maju. All rights reserved.
+    <div class="mt-14 border-t border-terracotta/25 pt-8 text-center">
+      <p class="font-cinzel text-[0.65rem] uppercase tracking-[0.3em] text-semolina/55">
+        © {currentYear} · Pizzaiolo Wangsa Maju · All rights reserved
       </p>
     </div>
   </div>
